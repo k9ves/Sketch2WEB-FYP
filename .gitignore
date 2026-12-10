@@ -25,3 +25,6 @@ dist-ssr
 
 # CodeGraph local index
 .codegraph/
+
+# Claude Code local settings
+.claude/
