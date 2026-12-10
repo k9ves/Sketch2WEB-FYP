@@ -558,7 +558,7 @@
 
 .sidebar-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   margin-bottom: 14px;
   padding: 4px;
@@ -879,7 +879,7 @@ textarea.property-input {
 
 .property-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 8px;
   margin-top: 16px;
   padding-top: 16px;
@@ -1430,6 +1430,103 @@ textarea.property-input {
 
 .component-palette-button.is-dragging {
   opacity: 0.5;
+}
+
+/* Saved components (library) */
+.property-library-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.property-library-link .property-note {
+  overflow-wrap: anywhere;
+}
+
+.library-sync-status {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--success);
+  background: var(--success-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.library-sync-status.is-unsynced {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.property-library-actions,
+.library-item-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.property-library-actions .toolbar-button,
+.library-item-actions .toolbar-button {
+  min-height: 34px;
+  padding: 0 8px;
+}
+
+.property-library-actions .toolbar-button:only-child {
+  grid-column: 1 / -1;
+}
+
+.property-library-actions .toolbar-button:disabled,
+.library-item-actions .toolbar-button:disabled {
+  color: var(--text-muted);
+  background: var(--surface-disabled);
+  cursor: not-allowed;
+}
+
+.library-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-item {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.library-item-name {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-strong);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.library-item-name:hover,
+.library-item-name:focus {
+  border-color: var(--border);
+  background: var(--surface-muted);
+  outline: none;
+}
+
+.editor-panel .library-item-meta {
+  margin: 0 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.library-error {
+  color: var(--warning);
 }
 
 /* Navbar children (brand, links, logo, ...) sit in one centred row; the

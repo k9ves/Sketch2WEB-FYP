@@ -64,7 +64,6 @@ interface WebsiteState {
   /** Updates several components as one undo step (code-to-canvas sync). */
   updateNodes: (updates: readonly NodeContentUpdate[]) => void
   addNode: (parentId: string, node: ComponentNode, index?: number) => void
-  duplicateNode: (id: string) => void
   removeNode: (id: string) => void
   moveNode: (id: string, newParentId: string, index: number) => void
   placeNode: (
@@ -229,7 +228,16 @@ function sendHome(website: WebsiteDocument, id: string): WebsiteDocument {
   )
 }
 
-function cloneNodeWithNewIds(node: ComponentNode): ComponentNode {
+/**
+ * The node without its own free position, so it lands in flow wherever it is
+ * added. Children keep their positions inside it.
+ */
+export function withoutFreePosition(node: ComponentNode): ComponentNode {
+  return { ...node, layout: withPosition(node.layout, null) }
+}
+
+/** Deep copy of a subtree where every node gets a fresh id. */
+export function cloneNodeWithNewIds(node: ComponentNode): ComponentNode {
   return {
     ...node,
     id: crypto.randomUUID(),
@@ -325,52 +333,6 @@ export const useWebsiteStore = create<WebsiteState>((set) => ({
       }
 
       return recordChange(state, website)
-    }),
-  duplicateNode: (id) =>
-    set((state) => {
-      const node = findNode(state.website, id)
-      if (!node) {
-        throw new Error(`Cannot duplicate component "${id}": node not found.`)
-      }
-      if (node.type === 'website') {
-        throw new Error('Cannot duplicate the website root.')
-      }
-
-      const parent = findParent(state.website, id)
-      if (!parent) {
-        throw new Error(`Cannot duplicate component "${id}": parent not found.`)
-      }
-
-      const index = parent.children.findIndex((child) => child.id === id)
-      if (index === -1) {
-        throw new Error(
-          `Cannot duplicate component "${id}": parent is invalid.`,
-        )
-      }
-
-      const duplicate = cloneNodeWithNewIds(node)
-      if (!isComponentNode(duplicate) || containsWebsiteNode(duplicate)) {
-        throw new Error('Cannot duplicate an invalid component subtree.')
-      }
-      if (!hasUniqueNewIds(duplicate, state.website)) {
-        throw new Error(
-          `Cannot duplicate component "${id}": duplicate node id.`,
-        )
-      }
-
-      const website = addNodeToTree(
-        state.website,
-        parent.id,
-        duplicate,
-        index + 1,
-      )
-      if (!isWebsiteDocument(website)) {
-        throw new Error(
-          'Duplicating a component produced an invalid website document.',
-        )
-      }
-
-      return recordChange(state, website, duplicate.id)
     }),
   removeNode: (id) =>
     set((state) => {

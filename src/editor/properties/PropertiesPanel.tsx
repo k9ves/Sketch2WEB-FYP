@@ -5,6 +5,7 @@ import { typeLabels } from '../typeLabels'
 import LayoutFields from './LayoutFields'
 import { useWebsiteStore } from '../../store/websiteStore'
 import ContentFields from './ContentFields'
+import LibraryActions from './LibraryActions'
 import StyleFields from './StyleFields'
 
 /** Nearest ancestor (below the website) with a free position, if any. */
@@ -25,7 +26,6 @@ function PropertiesPanel() {
   const website = useWebsiteStore((state) => state.website)
   const selectedId = useWebsiteStore((state) => state.selectedId)
   const updateNode = useWebsiteStore((state) => state.updateNode)
-  const duplicateNode = useWebsiteStore((state) => state.duplicateNode)
   const removeNode = useWebsiteStore((state) => state.removeNode)
   const selectNode = useWebsiteStore((state) => state.selectNode)
   const returnToFlow = useWebsiteStore((state) => state.returnToFlow)
@@ -157,15 +157,9 @@ function PropertiesPanel() {
           )}
         </section>
       )}
+      {!isRoot && <LibraryActions website={website} node={node} />}
       {!isRoot && (
         <div className="property-actions">
-          <button
-            className="toolbar-button duplicate-selected-button"
-            type="button"
-            onClick={() => duplicateNode(node.id)}
-          >
-            Duplicate
-          </button>
           <button
             className="toolbar-button delete-selected-button"
             type="button"

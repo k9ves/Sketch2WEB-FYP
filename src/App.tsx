@@ -3,6 +3,7 @@ import { websiteSamples } from './samples'
 import { componentTypes } from './schema/types'
 import type { WebsiteDocument } from './schema/types'
 import InlineText from './editor/InlineText'
+import LibraryPanel from './editor/LibraryPanel'
 import PaletteItem from './editor/PaletteItem'
 import { createComponentNode } from './editor/componentFactory'
 import type { AddableComponentType } from './editor/componentFactory'
@@ -37,7 +38,7 @@ function isEditableTarget(target: EventTarget | null): boolean {
   )
 }
 
-type SidebarTab = 'components' | 'layers'
+type SidebarTab = 'components' | 'saved' | 'layers'
 
 type Screen = 'start' | 'gallery' | 'sketch' | 'editor'
 
@@ -439,6 +440,18 @@ function App() {
                   Components
                 </button>
                 <button
+                  className={`sidebar-tab${sidebarTab === 'saved' ? ' is-active' : ''}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={sidebarTab === 'saved'}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    setSidebarTab('saved')
+                  }}
+                >
+                  Saved
+                </button>
+                <button
                   className={`sidebar-tab${sidebarTab === 'layers' ? ' is-active' : ''}`}
                   type="button"
                   role="tab"
@@ -452,6 +465,12 @@ function App() {
                 </button>
               </div>
               {sidebarTab === 'layers' && <TreePanel />}
+              {sidebarTab === 'saved' && (
+                <LibraryPanel
+                  targetContainerId={targetContainerId}
+                  targetDescription={targetDescription}
+                />
+              )}
               {sidebarTab === 'components' && (
                 <>
                   <ul
